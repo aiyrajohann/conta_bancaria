@@ -58,4 +58,45 @@ export class ContaController implements ContaRepository {
             " não encontrada!", colors.reset);
         }       
     }
+    public sacar(numero: number, valor: number): void {
+        let conta = this.buscarNoArray(numero);
+
+        if (conta != null) {
+            if (conta.sacar(valor) == true) {
+                console.log(colors.fg.green, "\nSaque de R$ " + valor +
+                " realizado com sucesso na conta número: " + numero, colors.reset);
+            }
+        } else {
+            console.log(colors.fg.red, "\nConta número: " + numero +
+            " não encontrada!", colors.reset);  
+        }
+
+    }
+    public depositar(numero: number, valor: number): void {
+        let conta = this.buscarNoArray(numero);
+
+        if (conta != null) {
+            conta.depositar(valor);
+            console.log(colors.fg.green, "\nDepósito de R$ " + valor +
+            " realizado com sucesso na conta número: " + numero, colors.reset);
+        } else {
+            console.log(colors.fg.red, "\nConta número: " + numero +
+            " não encontrada!", colors.reset);  
+        }
+    }
+    public transferir(numeroDeOrigem: number, numeroDeposito: number, valor: number): void {
+        let contaDeOrigem = this.buscarNoArray(numeroDeOrigem);
+        let contaDeDeposito = this.buscarNoArray(numeroDeposito);   
+        if (contaDeOrigem != null && contaDeDeposito != null) {
+            if (contaDeOrigem.sacar(valor) == true) {
+                contaDeDeposito.depositar(valor);
+                console.log(colors.fg.green, "\nTransferência de R$ " + valor +
+                " realizada com sucesso da conta número: " + numeroDeOrigem +
+                " para a conta número: " + numeroDeposito, colors.reset);
+            }
+        } else {
+            console.log(colors.fg.red, "\nConta de origem " + numeroDeOrigem + " ou destino " 
+                + numeroDeposito + " não encontrada!", colors.reset);
+        }
+    }
 }

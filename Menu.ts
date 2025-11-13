@@ -9,29 +9,29 @@ export function main() {
     let contas: ContaController = new ContaController();
 
     //Variaveis auxiliares
-    let opcao, numero, agencia, tipo, saldo,limite, aniversario: number;
+    let opcao, numero, agencia, tipo, saldo,limite, aniversario, valor,numeroDeposito: number;
     let titular: string;
-    const tiposContas = ["Corrente", "Poupança"];
+    const tiposContas = ["Corrente", "Poupanca"];
 
-    console.log ("\nCriar contas\n");
+    // console.log ("\nCriar contas\n");
 
-    let cc1: ContaCorrente = new ContaCorrente(contas.gerarNumero(), 
-    123, 1, "João da Silva", 1000, 100.0);
-    contas.cadastrar(cc1);
+    // let cc1: ContaCorrente = new ContaCorrente(contas.gerarNumero(), 
+    // 123, 1, "João da Silva", 1000, 100.0);
+    // contas.cadastrar(cc1);
 
-    let cc2: ContaCorrente = new ContaCorrente(contas.gerarNumero(), 
-    124, 1, "Maria da Silva", 2000, 100.0);
-    contas.cadastrar(cc2);
+    // let cc2: ContaCorrente = new ContaCorrente(contas.gerarNumero(), 
+    // 124, 1, "Maria da Silva", 2000, 100.0);
+    // contas.cadastrar(cc2);
 
-    let cp1: ContaPoupanca = new ContaPoupanca(contas.gerarNumero(), 
-    125, 2, "Mariana dos Santos", 4000, 12);
-    contas.cadastrar(cp1);
+    // let cp1: ContaPoupanca = new ContaPoupanca(contas.gerarNumero(), 
+    // 125, 2, "Mariana dos Santos", 4000, 12);
+    // contas.cadastrar(cp1);
 
-    let cp2: ContaPoupanca = new ContaPoupanca(contas.gerarNumero(), 
-    125, 2, "Juliana Ramos", 8000, 15);
-    contas.cadastrar(cp2);
+    // let cp2: ContaPoupanca = new ContaPoupanca(contas.gerarNumero(), 
+    // 125, 2, "Juliana Ramos", 8000, 15);
+    // contas.cadastrar(cp2);
 
-    contas.listarTodas();
+    // contas.listarTodas();
 
 //     Objeto da Classe ContaCorrente (Teste)
 //     const contacorrente: ContaCorrente = new ContaCorrente(2, 123, 1, "Mariana", 15000, 1000);
@@ -92,7 +92,7 @@ export function main() {
                 titular = readlinesync.question("");
                 
                 console.log("Digite o tipo da conta");
-                tipo = readlinesync.keyInSelect(tiposContas, "",{ cancel: false });+1;
+                tipo = readlinesync.keyInSelect(tiposContas, "",{ cancel: false }) + 1;
                 
                 console.log("Digite o saldo inicial:");
                 saldo = readlinesync.questionFloat("");
@@ -172,17 +172,44 @@ export function main() {
                 break;
             case 6:
                 console.log(colors.fg.whitestrong, "\n\nSaque\n\n", colors.reset);
-
+                
+                console.log("Digite o número da conta:");
+                numero = readlinesync.questionInt("");
+                
+                console.log("Digite o valor do saque (R$):");
+                valor = readlinesync.questionFloat("");
+                
+                contas.sacar(numero, valor);
+               
                 keyPress()
                 break;
             case 7:
                 console.log(colors.fg.whitestrong, "\n\nDepósito\n\n", colors.reset);
 
+                console.log("Digite o número da conta:");
+                numero = readlinesync.questionInt("");
+
+                console.log("Digite o valor do depósito (R$):");
+                valor = readlinesync.questionFloat("");
+
+                contas.depositar(numero, valor);
+
                 keyPress()
                 break;
             case 8:
                 console.log(colors.fg.whitestrong, "\n\nTransferência entre Contas\n\n", colors.reset);
-
+                
+                console.log("Digite o número da conta de origem:");
+                numero = readlinesync.questionInt("");
+                
+                console.log("Digite o número da conta de depósito:");
+                numeroDeposito = readlinesync.questionInt("");
+                
+                console.log("Digite o valor da transferência (R$):");
+                valor = readlinesync.questionFloat("");
+                
+                contas.transferir(numero, numeroDeposito, valor);
+                
                 keyPress()
                 break;
             default:
@@ -198,9 +225,9 @@ export function main() {
 /* Função com os dados da pessoa desenvolvedora */
 function sobre(): void {
     console.log("\n*****************************************************");
-    console.log("Projeto Desenvolvido por: ");
-    console.log("Generation Brasil - generation@generation.org");
-    console.log("github.com/conteudoGeneration");
+    console.log("Projeto Desenvolvido por: Aiyra Johann ");
+    console.log("Email: aiyra.j.araujo@hotmail.com");
+    console.log("github.com/aiyrajohann");
     console.log("*****************************************************");
 }
 
